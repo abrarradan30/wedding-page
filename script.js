@@ -61,3 +61,25 @@ const inputNama = document.querySelector('#nama');
 if (inputNama && nama) {
     inputNama.value = nama;
 }
+
+// RSVP form submit handler (sementara client-side)
+const rsvpForm = document.querySelector('#my-form');
+if (rsvpForm) {
+    rsvpForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const guestName = inputNama ? inputNama.value.trim() : '';
+        const statusSelect = document.querySelector('#status');
+        const status = statusSelect ? statusSelect.value : '';
+
+        if (!status || status === 'Pilih salah satu') {
+            alert('Silakan pilih status kehadiran terlebih dahulu.');
+            return;
+        }
+
+        alert(`Terima kasih${guestName ? ', ' + guestName : ''}! Konfirmasi kehadiran Anda (${status}) telah dicatat.`);
+        rsvpForm.reset();
+        if (inputNama && nama) {
+            inputNama.value = nama;
+        }
+    });
+}
